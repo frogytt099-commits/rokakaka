@@ -1,0 +1,16 @@
+# Compiled class files
+out/
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# IDE-specific files that shouldn't be shared
+*.iws
+.idea/shelf/
+.idea/workspace.xml
+
+# OS-specific files
+.DS_Store
+Thumbs.db
