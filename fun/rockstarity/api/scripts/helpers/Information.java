@@ -38,7 +38,7 @@ public class Information {
 		}
 		*/
 		try {
-			MessageDigest messageDigest = MessageDigest.getInstance("MD5");
+			MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
 			byte[] bytes = messageDigest.digest(generateHWID().getBytes());
 
 			for (byte dig : bytes) {
@@ -61,7 +61,7 @@ public class Information {
 	
 	public static String getInfoWithCmd(String info) {
 		try {
-            Process process = Runtime.getRuntime().exec(info);
+            Process process = new ProcessBuilder(info.split("\\s+")).start();
             process.getOutputStream().close();
             @Cleanup
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));

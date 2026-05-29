@@ -19,8 +19,11 @@ public class WebHookControl {
 	private WebHook webhooks;
 	
 	public void logs(String title, String desc, FixColor color, Map<String, String> params) {
-		if (webhooks == null)
-			webhooks = new WebHook("https://discord.com/api/webhooks/1244383778173095958/w_SqOcRNlq2hkkHBB6o7jCPCTonk1aR7cTvatx5ZXr-MCDN7Ak8gBKxzmPqgG-7YLYKi");
+		if (webhooks == null) {
+			String webhookUrl = System.getenv("DISCORD_WEBHOOK_URL");
+			if (webhookUrl == null || webhookUrl.isEmpty()) return;
+			webhooks = new WebHook(webhookUrl);
+		}
 		
 		try {
 			WebHook.EmbedObject embed = null;

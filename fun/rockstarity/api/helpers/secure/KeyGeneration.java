@@ -117,7 +117,8 @@ public class KeyGeneration {
     }
 
     private static String staticSecret() {
-    	return "71s3k9sc4f3b4b8a";
+    	String envSecret = System.getenv("KEYGEN_STATIC_SECRET");
+    	return envSecret != null ? envSecret : "71s3k9sc4f3b4b8a";
     }
     
     private static byte[] getStaticKey() {

@@ -32,7 +32,7 @@ import lombok.experimental.UtilityClass;
 public class TaksaAI implements IAccess {
 	
 	@Setter String lastMsg;
-    String apiKey = "tHrnYE2zr5kcMQ4zzzo7qTslTD9vrjcS";
+    String apiKey = System.getenv("MISTRAL_API_KEY") != null ? System.getenv("MISTRAL_API_KEY") : "";
 	
 	public String gen(String args) {
 		try (CloseableHttpClient httpClient = HttpClients.createDefault()) {

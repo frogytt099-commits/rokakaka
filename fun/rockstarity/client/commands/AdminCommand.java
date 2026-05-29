@@ -44,7 +44,7 @@ public class AdminCommand extends Command {
 					HashMap<String, String> data = new HashMap<>();
 					data.put("nick", args[1]);
 					data.put("stage", "0");
-					System.out.println(Web.protectedPostRequest(data, "https://rockstar.moscow/api/v1/premium/utility/auth/admin/cmd/kick.php"));;
+					Web.protectedPostRequest(data, "https://rockstar.moscow/api/v1/premium/utility/auth/admin/cmd/kick.php");
 					
 					mc.player.sendChatMessage("пока");
 					//mc.player.sendChatMessage("/msg " + args[1] + " извини, пока");

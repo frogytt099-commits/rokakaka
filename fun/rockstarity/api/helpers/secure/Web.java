@@ -83,19 +83,18 @@ public class Web {
 	}
 	
 	public boolean openWebpage(String url) {
+		if (url == null || (!url.startsWith("https://") && !url.startsWith("http://"))) {
+			return false;
+		}
 		String os = System.getProperty("os.name").toLowerCase();
 
 		try {
 			if (os.contains("win")) {
-				// Для Windows
-				Runtime.getRuntime().exec("rundll32 url.dll,FileProtocolHandler " + url);
+				new ProcessBuilder("rundll32", "url.dll,FileProtocolHandler", url).start();
 			} else if (os.contains("mac")) {
-				// Для macOS
-				Runtime.getRuntime().exec("open " + url);
-			} else if (os.contains("nix") || os.contains("nux") || os.contains("mac")) {
-				// Для Linux и Unix
-				Runtime.getRuntime().exec("xdg-open " + url);
-			} else {
+				new ProcessBuilder("open", url).start();
+			} else if (os.contains("nix") || os.contains("nux")) {
+				new ProcessBuilder("xdg-open", url).start();
 			}
 		} catch (IOException e) {
 		}
